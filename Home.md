@@ -174,20 +174,21 @@ the result is:
 
 You can also set the host only and nat adaptors by editing the "Vagrantfile" as follows: 
 
-`   `# Create a private network, which allows host-only access to the machine`
-    `# using a specific IP.`
-    `config.vm.network "private_network", ip: "192.168.33.10"``
+    `# `Create a private network, which allows host-only access to the machine``
+    `# `using a specific IP.``
+    `config.vm.network "private_network", ip: "192.168.33.10"`
+
 Private network allows your VM to connect to your localhost machine using the IP address. 
 
 Save your changes and exit the editor now you need to reconfigure the VM with new updates
 
-`vagrant relaod`
+`vagrant reload`
 
 Now from another terminal do: 
 
 `ssh vagrant@192.168.33.10`
 
-Now you can login to the system, the username/passowrd is both vagrant. 
+Now you can login to the system, the username/password is both vagrant. 
 
 But the goal of using ssh is to login to the system without username and password, so we need to add the private key as follows: 
 
@@ -196,4 +197,31 @@ But the goal of using ssh is to login to the system without username and passwor
 Now we could login without username and password. 
 
 (For some reason that I don't know for now the "test2-vagrant that we created doesn't have the private key file.)
+
+In the same way, we can add the public IP to our VM, so it is accessible from othe hosts in the public network, the simplest way is to uncomment this line : 
+
+`config.vm.network "public_network"`
+
+Save and exit and do `vagrant reload`
+
+Now the VM will ask you which of your interface is connected to the public network (the Internet), you can choose the interface that is connected to your router at your home your office. (for example your WiFi access point), running this command and the result in my system:
+
+`vagrant reload`
+`==> default: Attempting graceful shutdown of VM...`
+`==> default: Checking if box 'bento/ubuntu-16.04' is up to date...`
+`==> default: Clearing any previously set forwarded ports...`
+`==> default: Clearing any previously set network interfaces...`
+`==> default: Available bridged network interfaces:`
+`1) en0: Wi-Fi (AirPort)`
+`2) p2p0`
+`3) awdl0`
+`4) en1: Thunderbolt 1`
+`5) en2: Thunderbolt 2`
+`6) bridge0`
+`==> default: When choosing an interface, it is usually the one that is`
+`==> default: being used to connect to the internet.`
+    `default: Which interface should the network bridge to?  `
+
+I will choose option 1, as this is an interface that connects me to the internet. 
+Now you can access your VM from other hosts in that network. 
 
