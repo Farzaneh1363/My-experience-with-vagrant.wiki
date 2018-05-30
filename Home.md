@@ -196,7 +196,7 @@ But the goal of using ssh is to login to the system without username and passwor
 
 Now we could login without username and password. 
 
-(For some reason that I don't know for now the "test2-vagrant that we created doesn't have the private key file.)
+(Please note that when you create a new VM from packege.box (existing in your local host), the private-key of existing VM will not be copied in the new VM, So you need to manually copy the private key to the new VM and then login to the new VM via ssh without username and password, otherwise, you have to use username and password.)
 
 In the same way, we can add the public IP to our VM, so it is accessible from other hosts in the public network, the simplest way is to uncomment this line : 
 
