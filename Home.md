@@ -107,5 +107,93 @@ Now back to your host machine and do "ls",
 
 you can see in the "test-vagrant" folder a new folder is added called test. (this is a folder that you created in your VM and you can access it in your host). 
 
+# Clone the VM
 
+Now if you want to clone this VM to use it in another system or to create other virtual machines from it you need to do 
+
+`vagrant package'         
+
+This command packages a running vagrant environment into a box for further usage. 
+
+So if you do ls after that, we will see a new item called "package.box" is added to "test-vagrant" folder. 
+
+Now assume that we want to create a new VM from this "package.box", again we need to create a new folder 
+
+`mkdir test2-vagrant`
+
+`cd test2-vagrant/`
+
+and do the initialisation of the vagrant for this we simply copy the "Vagrantfile" from old folder to new one: 
+
+`cp ~/test-vagrant/Vagrantfile Vagrantfile`
+
+and edit the "Vagrantfile": 
+
+`config.vm.box = "test2-ubuntu"`
+
+or any name that you find it suitable for you. Now let's see what is the list of boxes that we have by
+
+`vagrant box list`
+
+The result is as follow: 
+
+`ubuntu/trusty64    (virtualbox, 20180522.0.2)`
+
+So we don't have any image called "test2-ubuntu" (as we called it in above command), and we need to add it to the list 
+
+`vagrant box add test2-ubuntu ../test-vagrant/package.box`
+
+Now again check the list 
+
+` vagrant box list`
+
+"test2-ubuntu" has been added: 
+
+`test2-ubuntu       (virtualbox, 0)`
+
+`ubuntu/trusty64    (virtualbox, 20180522.0.2)`
+
+Now run 
+
+`vagrant up`
+
+The VM is created and is ready to use:
+
+Do `vagrant ssh` to login to the new machine that you created. 
+
+Now you can see all of your boxes in this folder: 
+
+`cd .vagrant.d/boxes/`
+
+the result is: 
+
+`test2-ubuntu/`
+`bento-VAGRANTSLASH-ubuntu-16.04/ `
+
+# Adding Network adaptors
+
+You can also set the host only and nat adaptors by editing the "Vagrantfile" as follows: 
+
+`   `# Create a private network, which allows host-only access to the machine`
+    `# using a specific IP.`
+    `config.vm.network "private_network", ip: "192.168.33.10"``
+Private network allows your VM to connect to your localhost machine using the IP address. 
+
+Save your changes and exit the editor now you need to reconfigure the VM with new updates
+
+`vagrant relaod`
+
+Now from another terminal do: 
+
+`ssh vagrant@192.168.33.10`
+
+Now you can login to the system, the username/passowrd is both vagrant. 
+
+But the goal of using ssh is to login to the system without username and password, so we need to add the private key as follows: 
+
+`ssh  -i ~/test-vagrant/.vagrant/machines/default/virtualbox/private_key vagrant@192.168.33.10`
+
+Now we could login without username and password. 
+
+(For some reason that I don't know for now the "test2-vagrant that we created doesn't have the private key file.)
 
