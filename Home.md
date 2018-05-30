@@ -1,4 +1,4 @@
-Welcome to the My-experience-with-vagrant wiki!
+``Welcome to the My-experience-with-vagrant wiki!
 
 I am new to vagrant and here I just share my hands-on experience with it. 
 
@@ -70,16 +70,17 @@ So now the machine is up and running and you can also check your VirtualBox to s
 `vagrant ssh`
 
 the result is: 
-`Welcome to Ubuntu 16.04.4 LTS (GNU/Linux 4.4.0-87-generic x86_64)
 
- * Documentation:  https://help.ubuntu.com
- * Management:     https://landscape.canonical.com
- * Support:        https://ubuntu.com/advantage
+> > ``Welcome to Ubuntu 16.04.4 LTS (GNU/Linux 4.4.0-87-generic x86_64)`
 
-0 packages can be updated.
-0 updates are security updates.
+> >  `* Documentation:  https://help.ubuntu.com`
+> >  `* Management:     https://landscape.canonical.com`
+> >  `* Support:        https://ubuntu.com/advantage`
+
+> > `0 packages can be updated.`
+> > `0 updates are security updates.`
 
 
-Last login: Wed May 30 03:32:56 2018 from 192.168.33.1
-vagrant@vagrant:~$ 
-`
+> > `Last login: Wed May 30 03:32:56 2018 from 192.168.33.1`
+> > `vagrant@vagrant:~$``
+***
