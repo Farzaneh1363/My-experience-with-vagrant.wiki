@@ -1,5 +1,6 @@
 ``Welcome to the My-experience-with-vagrant wiki!
 
+# Initialising Vagrant
 I am new to vagrant and here I just share my hands-on experience with it. 
 
 First, we need to create a vagrant virtual machine. So we need to do: 
@@ -44,6 +45,7 @@ create the environment. If a machine is not created, only the
 default provider will be shown. So if a provider is not listed,
 then the machine is not created for that environment.`
 
+# Creating Vagrant
 Now run: 
 
 `vagrant up`
@@ -65,6 +67,7 @@ shut it down forcefully, or you can run `vagrant suspend` to simply
 suspend the virtual machine. In either case, to restart it again,
 simply run `vagrant up`.`
 
+# Login to VM
 So now the machine is up and running and you can also check your VirtualBox to see the new machine has been added to the list of virtual machines. Now you can access your newly created virtual machine by simply ssh to it using: 
 
 `vagrant ssh`
@@ -87,6 +90,8 @@ the result is:
  `Last login: Wed May 30 03:32:56 2018 from 192.168.33.1`
 
  `vagrant@vagrant:~$`
+
+# Creating a shared folder between guest and local hosts
 
 Now what has been simplified in vagrant and I was in need to use it was a shared folder between the host and guest OSes. So in the vagrant environment (guest machine) do the following: 
 
