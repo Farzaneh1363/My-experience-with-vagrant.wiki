@@ -36,14 +36,14 @@ Now save your file and exit and run
 
 the result should be like this:
 
-``Current machine states:`
+`Current machine states:`
 
-`**default                   not created (virtualbox)**`
+**`default                   not created (virtualbox)`**
 
 `The environment has not yet been created. Run `vagrant up` to`
 `create the environment. If a machine is not created, only the`
 `default provider will be shown. So if a provider is not listed,`
-`then the machine is not created for that environment.``
+`then the machine is not created for that environment.`
 
 # Creating Vagrant
 Now run: 
@@ -58,14 +58,14 @@ Now if you again check:
 
 the result is:
 
-``Current machine states:`
+`Current machine states:`
 
-`**default                   running (virtualbox)**`
+**`default                   running (virtualbox)`**
 
 `The VM is running. To stop this VM, you can run `vagrant halt` to`
 `shut it down forcefully, or you can run `vagrant suspend` to simply`
 `suspend the virtual machine. In either case, to restart it again,`
-`simply run `vagrant up`.``
+`simply run `vagrant up`.`
 
 # Login to VM
 So now the machine is up and running and you can also check your VirtualBox to see the new machine has been added to the list of virtual machines. Now you can access your newly created virtual machine by simply ssh to it using: 
