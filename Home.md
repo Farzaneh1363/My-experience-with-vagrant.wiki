@@ -74,13 +74,33 @@ the result is:
 `Welcome to Ubuntu 16.04.4 LTS (GNU/Linux 4.4.0-87-generic x86_64)`
 
   `* Documentation:  https://help.ubuntu.com`
+
   `* Management:     https://landscape.canonical.com`
+
   `* Support:        https://ubuntu.com/advantage`
 
  `0 packages can be updated.`
+
  `0 updates are security updates.`
 
 
  `Last login: Wed May 30 03:32:56 2018 from 192.168.33.1`
 
  `vagrant@vagrant:~$`
+
+Now what has been simplified in vagrant and I was in need to use it was a shared folder between the host and guest OSes. So in the vagrant environment (guest machine) do the following: 
+
+`vagrant@vagrant:~$ cd /vagrant/`
+
+`vagrant@vagrant:/vagrant$ ls`
+
+`vagrant@vagrant:/vagrant$ mkdir test`
+
+`vagrant@vagrant:/vagrant$ exit`
+
+Now back to your host machine and do "ls", 
+
+you can see in the "test-vagrant" folder a new folder is added called test. (this is a folder that you created in your VM and you can access it in your host). 
+
+
+
