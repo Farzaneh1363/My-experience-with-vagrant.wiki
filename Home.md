@@ -23,9 +23,63 @@ Now if you do
 `ls`
 you can see a new file has been added called: `Vagrantfile`
 
-Now we need to edit this file to set our requirements in it, the changes that you need to do in Vagrantfile for your first experiment are as follows:
+Now we need to edit this file using a text editor such as nano or vim to set your requirements in it, the change that you need to do in Vagrantfile for your first experiment is as follow:
 
-1. As mentioned in the documentation: "Every Vagrant development environment requires a box. You can search for boxes at https://vagrantcloud.com/search."
+As mentioned in the documentation: "Every Vagrant development environment requires a box. You can search for boxes at https://vagrantcloud.com/search."
 We chose "bento/ubuntu-16.04" as our box so change:
 
-`config.vm.box = "bento/ubuntu-16.04"`
+     `config.vm.box = "bento/ubuntu-16.04"`
+Now save your file and exit and run 
+
+`vagrent status` 
+
+the result should be like this:
+
+`Current machine states:
+
+**default                   not created (virtualbox)**
+
+The environment has not yet been created. Run `vagrant up` to
+create the environment. If a machine is not created, only the
+default provider will be shown. So if a provider is not listed,
+then the machine is not created for that environment.`
+
+Now run: 
+
+`vagrant up`
+
+So it will take for a while that machine is downloaded and installed: 
+
+Now if you again check: 
+
+`vagrent status`
+
+the result is:
+
+`Current machine states:
+
+**default                   running (virtualbox)**
+
+The VM is running. To stop this VM, you can run `vagrant halt` to
+shut it down forcefully, or you can run `vagrant suspend` to simply
+suspend the virtual machine. In either case, to restart it again,
+simply run `vagrant up`.`
+
+So now the machine is up and running and you can also check your VirtualBox to see the new machine has been added to the list of virtual machines. Now you can access your newly created virtual machine by simply ssh to it using: 
+
+`vagrant ssh`
+
+the result is: 
+`Welcome to Ubuntu 16.04.4 LTS (GNU/Linux 4.4.0-87-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+
+0 packages can be updated.
+0 updates are security updates.
+
+
+Last login: Wed May 30 03:32:56 2018 from 192.168.33.1
+vagrant@vagrant:~$ 
+`
