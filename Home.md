@@ -242,3 +242,29 @@ Now you can access your VM from other hosts in that network and then it will con
 This is my experience until now from Vagrant, more documentation is available here: 
 
 https://www.vagrantup.com/docs/
+
+# How to run XTERM in vagrant? 
+
+First, do this to see if you have X11 forwarding: 
+
+`cat /etc/ssh/sshd_config | grep X`
+
+`X11Forwarding yes`
+`X11DisplayOffset 10`
+
+If the result is the same as above then install:
+`sudo apt-get install xauth`
+
+Check to see if your Display has been set: 
+
+`echo $DISPLAY`
+
+`localhost:10.0`
+
+Now, run 
+
+`xclock`
+
+A new window should pop up with the analog clock in it. 
+
+So you are done and you set your Xterm. 
