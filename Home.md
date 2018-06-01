@@ -274,4 +274,4 @@ Now, run
 
 A new window should pop up with the analog clock in it. 
 
-So you are done and you set your Xterm. 
+So you are done and set your XTERM. 
