@@ -249,11 +249,16 @@ First, do this to see if you have X11 forwarding:
 
 `cat /etc/ssh/sshd_config | grep X`
 
+Result:
+
 `X11Forwarding yes`
+
 `X11DisplayOffset 10`
 
 If the result is the same as above then install:
+
 `sudo apt-get install xauth`
+
 
 Check to see if your Display has been set: 
 
@@ -261,9 +266,11 @@ Check to see if your Display has been set:
 
 `localhost:10.0`
 
+
 Now, run 
 
 `xclock`
+
 
 A new window should pop up with the analog clock in it. 
 
