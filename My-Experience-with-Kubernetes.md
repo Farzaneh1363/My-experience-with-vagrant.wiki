@@ -3,14 +3,18 @@ Deploying a new cluster:
 In my first experience, I started to create two nodes and then make a cluster with one master and one worker.
 The OS I used was Ubuntu 16.04.
 I have created two vagrant nodes for this use case.
-Note 1: I haven't noticed that the hostname of two vagrant nodes is the same so I was baffled why the master is not showing the other worker, while the other worker has the statement that joined the master node: 
+
+Note 1: I haven't noticed that the hostname of two vagrant nodes is the same so I was baffled why the master is not showing the other node(minion), while the other node has the statement that joined the master node!
+ 
 So I had to change the hostname of the slave as below: 
 
 `vi /etc/hostname`
 
 `vagrant1`
 
-So I guess this is the first thing you should notice before you proceed. Two systems with different hostnames: vagrant1 vagrant2 
+This is the first thing you should notice before you proceed. Two systems with different hostnames!
+
+vagrant1 & vagrant2 
 
 Now you need to install Docker and Kubernetes **on both of your machines**: 
  
