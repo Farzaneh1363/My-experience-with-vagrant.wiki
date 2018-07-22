@@ -40,11 +40,11 @@ After that installing kubeadm and kubectl:
 
 `sudo apt-get install -y kubeadm=1.9.1-00 kubelet=1.9.1-00`
 
-Now on your **master node, we use a different IP address to provide a communication between master and minion.
+Now on your **master node**, we use a different IP address to provide a communication between master and minion.
 
 Note2: In my case, both vagrant machines have the same IP addresses (NAT) on eth0, I couldn't use this IP address for connecting master and minion so I had to set eth1 as the interface for this connection. 
 
-**MASTER AND MINION: **
+**MASTER AND MINION:**
 
  `ifconfig eth0 `
 `eth0      Link encap:Ethernet  HWaddr 08:00:27:ee:1d:f7  `
@@ -57,7 +57,7 @@ Note2: In my case, both vagrant machines have the same IP addresses (NAT) on eth
           `RX bytes:33410450 (33.4 MB)  TX bytes:796358 (796.3 KB)`
 
 
-**MASTER: **
+**MASTER:**
 
 ` ifconfig eth1`
 `eth1      Link encap:Ethernet  HWaddr 08:00:27:92:63:9e  `
