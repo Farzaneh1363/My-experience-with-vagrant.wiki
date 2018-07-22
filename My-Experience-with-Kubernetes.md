@@ -47,38 +47,62 @@ Note2: In my case, both vagrant machines have the same IP addresses (NAT) on eth
 **MASTER AND MINION:**
 
  `ifconfig eth0 `
+
 `eth0      Link encap:Ethernet  HWaddr 08:00:27:ee:1d:f7  `
+
           `inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0`
+
           `inet6 addr: fe80::a00:27ff:feee:1df7/64 Scope:Link`
+
           `UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1`
+
           `RX packets:28836 errors:0 dropped:0 overruns:0 frame:0`
+
           `TX packets:9997 errors:0 dropped:0 overruns:0 carrier:0`
+
           `collisions:0 txqueuelen:1000 `
+
           `RX bytes:33410450 (33.4 MB)  TX bytes:796358 (796.3 KB)`
 
 
 **MASTER:**
 
 ` ifconfig eth1`
+
 `eth1      Link encap:Ethernet  HWaddr 08:00:27:92:63:9e  `
+
           `inet addr:192.168.33.10  Bcast:192.168.33.255  Mask:255.255.255.0`
+
           `inet6 addr: fe80::a00:27ff:fe92:639e/64 Scope:Link`
+
           `UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1`
+
           `RX packets:39532 errors:0 dropped:0 overruns:0 frame:0`
+
           `TX packets:50943 errors:0 dropped:0 overruns:0 carrier:0`
+
           `collisions:0 txqueuelen:1000 `
+
           `RX bytes:5849855 (5.8 MB)  TX bytes:51765380 (51.7 MB)`
 
 **MINION:**
 
 `ifconfig eth1`
+
 `eth1      Link encap:Ethernet  HWaddr 08:00:27:18:de:d4  `
+
           `inet addr:192.168.33.12  Bcast:192.168.33.255  Mask:255.255.255.0`
+
           `inet6 addr: fe80::a00:27ff:fe18:ded4/64 Scope:Link`
+
           `UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1`
+
           `RX packets:50963 errors:0 dropped:0 overruns:0 frame:0`
+
           `TX packets:39571 errors:0 dropped:0 overruns:0 carrier:0`
+
           `collisions:0 txqueuelen:1000 `
+
           `RX bytes:35619738 (35.6 MB)  TX bytes:7408426 (7.4 MB)`
 
 Now on master node use: 
@@ -91,11 +115,15 @@ After that, I got this message: (I show the end of the message here)
 `To start using your cluster, you need to run the following as a regular user:`
 
   `mkdir -p $HOME/.kube` _Step 1 _
+
   `sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config` _Step 2_
+
   `sudo chown $(id -u):$(id -g) $HOME/.kube/config` _Step 3_
 
 `You should now deploy a pod network to the cluster.` _Step 4_
+
 `Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:`
+
   `https://kubernetes.io/docs/concepts/cluster-administration/addons/`
 
 `You can now join any number of machines by running the following on each node`
@@ -120,8 +148,10 @@ and got this message: (last part of the message has shown):
 `[discovery] Successfully established connection with API Server "192.168.33.10:6443"`
 
 `This node has joined the cluster:`
+
 `* Certificate signing request was sent to master and a response`
   `was received.`
+
 `* The Kubelet was informed of the new secure connection details.`
 
 `Run 'kubectl get nodes' on the master to see this node join the cluster.`
@@ -141,7 +171,9 @@ then:
 `kubectl get node -o wide`
 
 `NAME       STATUS    ROLES     AGE       VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME`
+
 `vagrant    Ready     master    3m        v1.9.1    10.0.2.15     <none>        Ubuntu 16.04.5 LTS   4.4.0-87-generic   docker://17.3.2`
+
 `vagrant1   Ready     <none>    25s       v1.9.1    10.0.2.15     <none>        Ubuntu 16.04.5 LTS   4.4.0-87-generic   docker://17.3.2`
 
 AS you can see both internal IP addresses are the same, so we can change the IP addresses by editing: 
@@ -149,12 +181,17 @@ AS you can see both internal IP addresses are the same, so we can change the IP 
 `vi /etc/hosts`
 
 `127.0.0.1       localhost`
+
 `127.0.1.1       vagrant1.vm     vagrant1`
 
 `# The following lines are desirable for IPv6 capable hosts`
+
 `::1     localhost ip6-localhost ip6-loopback`
+
 `ff02::1 ip6-allnodes`
+
 `ff02::2 ip6-allrouters`
+
 `**`192.168.33.12 vagrant1`**`(added this line)
 
 Agian: 
@@ -162,7 +199,9 @@ Agian:
  `kubectl get node -o wide`
 
 `NAME       STATUS    ROLES     AGE       VERSION   INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME`
+
 `vagrant    Ready     master    4m        v1.9.1    10.0.2.15       <none>        Ubuntu 16.04.5 LTS   4.4.0-87-generic   docker://17.3.2`
+
 `vagrant1   Ready     <none>    1m        v1.9.1    192.168.33.12   <none>        Ubuntu 16.04.5 LTS   4.4.0-87-generic   docker://17.3.2`
 
 You can see MINION node internal IP has changed, do the same for MASTER. 
@@ -170,12 +209,17 @@ You can see MINION node internal IP has changed, do the same for MASTER.
 `vi /etc/hosts`
 
 `27.0.0.1       localhost`
+
 `127.0.1.1       vagrant.vm      vagrant`
 
 `# The following lines are desirable for IPv6 capable hosts`
+
 `::1     localhost ip6-localhost ip6-loopback`
+
 `ff02::1 ip6-allnodes`
+
 `ff02::2 ip6-allrouters`
+
 `**192.168.33.10   vagrant**` (added this line)
 
 Now: 
@@ -183,7 +227,9 @@ Now:
 `kubectl get node -o wide`
 
 `NAME       STATUS    ROLES     AGE       VERSION   INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME`
+
 `vagrant    Ready     master    5m        v1.9.1    192.168.33.10   <none>        Ubuntu 16.04.5 LTS   4.4.0-87-generic   docker://17.3.2`
+
 `vagrant1   Ready     <none>    1m        v1.9.1    192.168.33.12   <none>        Ubuntu 16.04.5 LTS   4.4.0-87-generic   docker://17.3.2`
 
 You can see both IP addresses has changed. 
@@ -193,10 +239,15 @@ So congratulations you have created a cluster.
 Some other NOTES: 
 
 1. To delete the kubernetes:  `kubeadm reset `
+
 2. To find the kebernetes version:  `kubeadm version`
+
 3. To find if docker is running:  `docker ps`
+
 4. `kubectl get pod -n kube-system`
+
 5. After restart : `ls /etc/kubernetes/` and `find /etc/kubernetes/` and `ls /etc/kubernetes/manifests/` and `ls /etc/kubernetes/pki/`
+
 6. journalctl -xeu kubelet
 
 
