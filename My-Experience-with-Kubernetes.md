@@ -40,9 +40,9 @@ After that installing kubeadm and kubectl:
 
 `sudo apt-get install -y kubeadm=1.9.1-00 kubelet=1.9.1-00`
 
-Now on your **master node, we use a different IP address to provide a communication between master and minion,
-Note2: In my case, as both vagrant machine has the same IP address (NAT) on eth0, 
-I couldn't use this IP address for connecting master and minion so I had two set eth1 as the interface for this connection. 
+Now on your **master node, we use a different IP address to provide a communication between master and minion.
+
+Note2: In my case, both vagrant machines have the same IP addresses (NAT) on eth0, I couldn't use this IP address for connecting master and minion so I had to set eth1 as the interface for this connection. 
 
 **MASTER AND MINION: **
 
@@ -56,7 +56,6 @@ I couldn't use this IP address for connecting master and minion so I had two set
           `collisions:0 txqueuelen:1000 `
           `RX bytes:33410450 (33.4 MB)  TX bytes:796358 (796.3 KB)`
 
-Interface eth0 was the same for both systems, so I had to change the interface to eth1: 
 
 **MASTER: **
 
@@ -84,12 +83,12 @@ Interface eth0 was the same for both systems, so I had to change the interface t
 
 Now on master node use: 
 
-**kubeadm init --apiserver-advertise-address 192.168.33.10 --pod-network-cidr 10.244.0.0/16**
+`kubeadm init --apiserver-advertise-address 192.168.33.10 --pod-network-cidr 10.244.0.0/16`
 
-After that I got this message: (I show the end of the massage here)
+After that, I got this message: (I show the end of the message here)
 
 
-To start using your cluster, you need to run the following as a regular user:
+`To start using your cluster, you need to run the following as a regular user:`
 
   `mkdir -p $HOME/.kube` _Step 1 _
   `sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config` _Step 2_
@@ -161,6 +160,7 @@ AS you can see both internal IP addresses are the same, so we can change the IP 
 Agian: 
 
  `kubectl get node -o wide`
+
 `NAME       STATUS    ROLES     AGE       VERSION   INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME`
 `vagrant    Ready     master    4m        v1.9.1    10.0.2.15       <none>        Ubuntu 16.04.5 LTS   4.4.0-87-generic   docker://17.3.2`
 `vagrant1   Ready     <none>    1m        v1.9.1    192.168.33.12   <none>        Ubuntu 16.04.5 LTS   4.4.0-87-generic   docker://17.3.2`
