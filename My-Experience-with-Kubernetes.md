@@ -248,6 +248,7 @@ Some other NOTES:
 
 5. After restart : `ls /etc/kubernetes/` and `find /etc/kubernetes/` and `ls /etc/kubernetes/manifests/` and `ls /etc/kubernetes/pki/`
 
-6. journalctl -xeu kubelet
+6. `journalctl -xeu kubelet`
 
+7. `kubectl describe pod kube-apiserver-vagrant -n kube-system`
 
