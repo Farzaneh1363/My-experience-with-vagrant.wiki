@@ -252,3 +252,42 @@ Some other NOTES:
 
 7. `kubectl describe pod kube-apiserver-vagrant -n kube-system`
 
+## Expose a service ## 
+
+One the experiments that I found it confusing for myself was exposing an application to other pods and outside the cluster. 
+
+Default service type is **ClusterIP**, which is an internal IP and is only reachable from within the cluster. 
+
+If you create a service to run a nginx on port 80 (please note that this service is running on your Minion node) is accessible from your Master node using the internal cluster IP. 
+
+To expose a port to outside the cluster, we will need to create a **NodePort** in your service. If you delete a service and create a new one you can see type is changed to NodePort and a new ClusterIP is assigned as well as changes in the Port(s) (e.g. 80:32000/TCP, 32000 uses as a high port). 
+now you need to find the IP address of your Minion. In my example; `_192.168.33.12_`, so it is accessible from outside of the cluster (i.e. minion is inside the cluster and cluster is inside the vm, so now we should have access the nginx from the vm, also vm is inside the local machine so you can also access it from your local machine as below )
+
+**LOCAL MACHINE: **
+
+`Farzanehs-MBP:vagrant-test-1 farpak$ curl http://192.168.33.12:32000`
+`<!DOCTYPE html>`
+`<html>`
+`<head>`
+`<title>Welcome to nginx!</title>`
+`<style>`
+    `body {`
+        `width: 35em;`
+        `margin: 0 auto;`
+        `font-family: Tahoma, Verdana, Arial, sans-serif;`
+    `}`
+`</style>`
+`</head>`
+`<body>`
+`<h1>Welcome to nginx!</h1>`
+`<p>If you see this page, the nginx web server is successfully installed and`
+`working. Further configuration is required.</p>`
+
+`<p>For online documentation and support please refer to`
+`<a href="http://nginx.org/">nginx.org</a>.<br/>`
+`Commercial support is available at`
+`<a href="http://nginx.com/">nginx.com</a>.</p>`
+
+`<p><em>Thank you for using nginx.</em></p>`
+`</body>`
+`</html>`
